@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>新疆著名景点攻略总览图｜30个景点+美食+拍照点</title>
+  <meta name="description" content="新疆30个经典景点攻略地图，包含看点、美食、游玩建议和拍照打卡点。">
+  <meta property="og:title" content="新疆著名景点攻略总览图">
+  <meta property="og:description" content="30个景点、分区路线、美食和拍照打卡点，一张图看懂新疆旅行。">
+  <meta property="og:image" content="xinjiang_famous_spots_strategy_map.png">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #203033;
+      --muted: #667170;
+      --line: #d7ded7;
+      --paper: #fffef8;
+      --bg: #f5f6ef;
+      --green: #2d8c5a;
+      --blue: #1f6f9e;
+      --orange: #c65623;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    header {
+      padding: 28px 18px 18px;
+      background: linear-gradient(180deg, #fffef8 0%, #f5f6ef 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 7vw, 58px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+    .lead {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: clamp(15px, 3.8vw, 21px);
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .badges span {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 14px;
+      color: #405052;
+    }
+    main { padding: 18px; }
+    .map-card {
+      max-width: 1180px;
+      margin: 0 auto 20px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px #1b2b300f;
+    }
+    .map-tools {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .map-tools a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .map-scroll {
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      background: #eef1eb;
+    }
+    .map-scroll img {
+      display: block;
+      width: max(1120px, 100%);
+      height: auto;
+    }
+    .toc {
+      max-width: 1180px;
+      margin: 0 auto 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 8px;
+    }
+    .toc a {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .toc b {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 13px;
+      flex: 0 0 auto;
+    }
+    .spots {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .spot {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      box-shadow: 0 8px 20px #1b2b300a;
+    }
+    .spot-head {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--green);
+      color: white;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    .region {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 7px 8px;
+      font-size: 15px;
+    }
+    dt {
+      color: var(--orange);
+      font-weight: 800;
+    }
+    dd {
+      margin: 0;
+      color: #3f4c4e;
+    }
+    footer {
+      max-width: 1180px;
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+      padding-bottom: 26px;
+    }
+    @media (max-width: 520px) {
+      header { padding-top: 22px; }
+      main { padding: 12px; }
+      .map-tools { display: block; }
+      .map-tools a { display: inline-block; margin-top: 4px; }
+      .toc { grid-template-columns: repeat(2, 1fr); }
+      .spots { grid-template-columns: 1fr; }
+      dl { grid-template-columns: 62px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>新疆著名景点攻略总览图</h1>
+      <p class="lead">30个经典点位：景点、美食、游玩攻略、拍照打卡点。适合微信内打开、收藏和转发。</p>
+      <div class="badges">
+        <span>北疆湖泊森林</span><span>伊犁草原独库</span><span>东疆吐鲁番哈密</span><span>南疆人文帕米尔</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="map-card">
+      <div class="map-tools">
+        <span>手机上可左右滑动查看大图，点击图片后可长按保存。</span>
+        <a href="xinjiang_famous_spots_strategy_map.png">打开原图</a>
+      </div>
+      <div class="map-scroll">
+        <img src="xinjiang_famous_spots_strategy_map.png" alt="新疆著名景点攻略总览图">
+      </div>
+    </section>
+    <nav class="toc" aria-label="景点目录">
+      <a href="#spot-1"><b>1</b>天山天池</a>
+<a href="#spot-2"><b>2</b>可可托海</a>
+<a href="#spot-3"><b>3</b>喀纳斯</a>
+<a href="#spot-4"><b>4</b>禾木</a>
+<a href="#spot-5"><b>5</b>五彩滩/布尔津</a>
+<a href="#spot-6"><b>6</b>世界魔鬼城</a>
+<a href="#spot-7"><b>7</b>赛里木湖</a>
+<a href="#spot-8"><b>8</b>果子沟大桥</a>
+<a href="#spot-9"><b>9</b>伊宁喀赞其</a>
+<a href="#spot-10"><b>10</b>那拉提</a>
+<a href="#spot-11"><b>11</b>巴音布鲁克</a>
+<a href="#spot-12"><b>12</b>独库公路</a>
+<a href="#spot-13"><b>13</b>安集海/S101</a>
+<a href="#spot-14"><b>14</b>吐鲁番火焰山</a>
+<a href="#spot-15"><b>15</b>交河故城</a>
+<a href="#spot-16"><b>16</b>库木塔格沙漠</a>
+<a href="#spot-17"><b>17</b>哈密魔鬼城</a>
+<a href="#spot-18"><b>18</b>博斯腾湖</a>
+<a href="#spot-19"><b>19</b>库车大峡谷</a>
+<a href="#spot-20"><b>20</b>克孜尔千佛洞</a>
+<a href="#spot-21"><b>21</b>轮台胡杨林</a>
+<a href="#spot-22"><b>22</b>温宿大峡谷</a>
+<a href="#spot-23"><b>23</b>塔克拉玛干沙漠公路</a>
+<a href="#spot-24"><b>24</b>喀什古城</a>
+<a href="#spot-25"><b>25</b>白沙湖</a>
+<a href="#spot-26"><b>26</b>喀拉库勒湖</a>
+<a href="#spot-27"><b>27</b>盘龙古道</a>
+<a href="#spot-28"><b>28</b>石头城金草滩</a>
+<a href="#spot-29"><b>29</b>莎车老城</a>
+<a href="#spot-30"><b>30</b>和田夜市/玉龙河</a>
+    </nav>
+    <section class="spots">
+      
+    <section class="spot" id="spot-1">
+      <div class="spot-head">
+        <span class="num">1</span>
+        <div>
+          <h2>天山天池</h2>
+          <p class="region">乌昌</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>高山湖泊、博格达雪峰</dd>
+        <dt>美食</dt><dd>拌面、烤肉、干果</dd>
+        <dt>怎么玩</dt><dd>半日-1日；乌鲁木齐往返方便。离乌鲁木齐近，适合做新疆行程的开场或收尾。晴天拍雪峰倒影，阴天更适合拍冷调湖面和云层。</dd>
+        <dt>拍照打卡</dt><dd>湖边栈道、定海神针、雪峰倒影</dd>
+        <dt>提醒</dt><dd>节假日建议早到；山区温差明显，带外套。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-2">
+      <div class="spot-head">
+        <span class="num">2</span>
+        <div>
+          <h2>可可托海</h2>
+          <p class="region">北疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>额尔齐斯峡谷、三号矿坑</dd>
+        <dt>美食</dt><dd>冷水鱼、奶茶、馕</dd>
+        <dt>怎么玩</dt><dd>1日；秋色和峡谷线最经典。兼具峡谷、矿业遗迹和阿尔泰山地森林，适合和富蕴、布尔津、喀纳斯串联。</dd>
+        <dt>拍照打卡</dt><dd>神钟山、额河峡谷、秋季白桦林</dd>
+        <dt>提醒</dt><dd>秋季昼夜温差大；景区内换乘时间要预留。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-3">
+      <div class="spot-head">
+        <span class="num">3</span>
+        <div>
+          <h2>喀纳斯</h2>
+          <p class="region">北疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>湖泊、三湾、图瓦村落</dd>
+        <dt>美食</dt><dd>冷水鱼、奶制品、烤肉</dd>
+        <dt>怎么玩</dt><dd>1-2日；观鱼台+三湾步道。北疆最代表性的湖泊森林景观，秋季金黄层林最出片，夏季更通透清爽。</dd>
+        <dt>拍照打卡</dt><dd>观鱼台、月亮湾、神仙湾晨雾</dd>
+        <dt>提醒</dt><dd>旺季住宿紧张；区间车排队时间要纳入计划。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-4">
+      <div class="spot-head">
+        <span class="num">4</span>
+        <div>
+          <h2>禾木</h2>
+          <p class="region">北疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>木屋村落、晨雾、白桦林</dd>
+        <dt>美食</dt><dd>奶茶、馕、羊肉汤</dd>
+        <dt>怎么玩</dt><dd>住1晚；清晨上观景台。更适合慢下来住一晚，核心体验是清晨和傍晚的光线，而不是白天匆匆打卡。</dd>
+        <dt>拍照打卡</dt><dd>禾木桥、哈登平台、村落炊烟</dd>
+        <dt>提醒</dt><dd>早晚冷；住宿尽量提前订，旺季价格波动大。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-5">
+      <div class="spot-head">
+        <span class="num">5</span>
+        <div>
+          <h2>五彩滩/布尔津</h2>
+          <p class="region">北疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>雅丹彩丘、额尔齐斯河</dd>
+        <dt>美食</dt><dd>布尔津烤鱼、格瓦斯</dd>
+        <dt>怎么玩</dt><dd>傍晚1-2小时；接喀纳斯前后。典型日落景点，色彩依赖光线，适合安排在布尔津住宿当天傍晚。</dd>
+        <dt>拍照打卡</dt><dd>日落侧光、河谷对岸树林</dd>
+        <dt>提醒</dt><dd>风大时注意防沙；日落前40分钟到位。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-6">
+      <div class="spot-head">
+        <span class="num">6</span>
+        <div>
+          <h2>世界魔鬼城</h2>
+          <p class="region">北疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>乌尔禾雅丹地貌</dd>
+        <dt>美食</dt><dd>羊肉串、拌面、抓饭</dd>
+        <dt>怎么玩</dt><dd>2-3小时；小火车省体力。克拉玛依到布尔津路线上很顺路，荒漠感强，夕阳比正午更值得。</dd>
+        <dt>拍照打卡</dt><dd>夕阳剪影、雅丹群、无人机远景</dd>
+        <dt>提醒</dt><dd>夏季暴晒，带水、防晒和帽子。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-7">
+      <div class="spot-head">
+        <span class="num">7</span>
+        <div>
+          <h2>赛里木湖</h2>
+          <p class="region">伊犁</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>高山湖泊、雪山草甸</dd>
+        <dt>美食</dt><dd>冷水鱼、奶茶、烤包子</dd>
+        <dt>怎么玩</dt><dd>环湖半日-1日；顺接伊宁。被称为大西洋暖湿气流眷顾的高山湖泊，蓝色层次强，是新疆最稳的湖景打卡地之一。</dd>
+        <dt>拍照打卡</dt><dd>松树头、西海草原、湖边公路</dd>
+        <dt>提醒</dt><dd>湖边风大；逆光和顺光效果差别很大，可预留机动时间。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-8">
+      <div class="spot-head">
+        <span class="num">8</span>
+        <div>
+          <h2>果子沟大桥</h2>
+          <p class="region">伊犁</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>峡谷桥梁、雪岭云杉</dd>
+        <dt>美食</dt><dd>伊犁奶疙瘩、烤肉</dd>
+        <dt>怎么玩</dt><dd>车观+观景台短停。常与赛里木湖连拍，适合做从博州进入伊犁河谷的视觉转场。</dd>
+        <dt>拍照打卡</dt><dd>观景台俯拍大桥弯线</dd>
+        <dt>提醒</dt><dd>停车点注意安全；不要在高速路边随意停靠。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-9">
+      <div class="spot-head">
+        <span class="num">9</span>
+        <div>
+          <h2>伊宁喀赞其</h2>
+          <p class="region">伊犁</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>蓝色民居、街巷、市井</dd>
+        <dt>美食</dt><dd>烤包子、冰淇淋、手工酸奶</dd>
+        <dt>怎么玩</dt><dd>半日；慢逛街巷和六星街。伊犁人文氛围最强的城市点位，适合把节奏从自驾风景切到城市烟火。</dd>
+        <dt>拍照打卡</dt><dd>蓝墙门窗、街角马车、傍晚街巷</dd>
+        <dt>提醒</dt><dd>尊重居民生活；拍人像先征得同意。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-10">
+      <div class="spot-head">
+        <span class="num">10</span>
+        <div>
+          <h2>那拉提</h2>
+          <p class="region">伊犁</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>空中草原、河谷草原</dd>
+        <dt>美食</dt><dd>奶茶、酸奶、烤羊肉</dd>
+        <dt>怎么玩</dt><dd>1日；空中草原线优先。适合第一次看新疆草原的人，草坡、森林、雪山层次完整，交通和服务成熟。</dd>
+        <dt>拍照打卡</dt><dd>天界台、游牧人家、雪莲谷方向</dd>
+        <dt>提醒</dt><dd>旺季区间车排队；雨后草色更好但路面湿滑。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-11">
+      <div class="spot-head">
+        <span class="num">11</span>
+        <div>
+          <h2>巴音布鲁克</h2>
+          <p class="region">伊犁</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>草原湿地、九曲十八弯</dd>
+        <dt>美食</dt><dd>羊肉、抓饭、奶茶</dd>
+        <dt>怎么玩</dt><dd>傍晚进景区；看日落。拍照核心是日落时河道反光，是否看到多个太阳取决于云量、季节和站位。</dd>
+        <dt>拍照打卡</dt><dd>九曲十八弯日落、天鹅湖</dd>
+        <dt>提醒</dt><dd>海拔较高且风冷；日落后返程排队，带保暖衣物。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-12">
+      <div class="spot-head">
+        <span class="num">12</span>
+        <div>
+          <h2>独库公路</h2>
+          <p class="region">独库</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>雪山、峡谷、草原、达坂</dd>
+        <dt>美食</dt><dd>路餐、拌面、烤肉</dd>
+        <dt>怎么玩</dt><dd>2-3日穿越；独山子-库车。新疆自驾的标志性景观公路，开放受积雪和养护影响，出发前必须查实时通车信息。</dd>
+        <dt>拍照打卡</dt><dd>乔尔玛、哈希勒根达坂、大小龙池</dd>
+        <dt>提醒</dt><dd>不要夜穿；高海拔天气变化快，备油、备水、备衣物。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-13">
+      <div class="spot-head">
+        <span class="num">13</span>
+        <div>
+          <h2>安集海/S101</h2>
+          <p class="region">独库</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>红层峡谷、百里丹霞</dd>
+        <dt>美食</dt><dd>沙湾大盘鸡、拌面</dd>
+        <dt>怎么玩</dt><dd>半日-1日；乌鲁木齐西线。色彩强烈、地貌粗犷，适合作为乌鲁木齐到独山子之间的景观补充。</dd>
+        <dt>拍照打卡</dt><dd>峡谷边缘俯拍、S101公路弯道</dd>
+        <dt>提醒</dt><dd>峡谷边缘危险，不越过护栏，不在禁停区域停车。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-14">
+      <div class="spot-head">
+        <span class="num">14</span>
+        <div>
+          <h2>吐鲁番火焰山</h2>
+          <p class="region">东疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>红色山体、葡萄沟</dd>
+        <dt>美食</dt><dd>葡萄、葡萄干、烤包子</dd>
+        <dt>怎么玩</dt><dd>半日；避开正午高温。东疆代表景观，夏季极热，适合清晨或傍晚拍照，把高昌、交河、坎儿井一起安排。</dd>
+        <dt>拍照打卡</dt><dd>火焰山红层、葡萄架光影</dd>
+        <dt>提醒</dt><dd>防晒和补水优先；车内不要久放易爆物。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-15">
+      <div class="spot-head">
+        <span class="num">15</span>
+        <div>
+          <h2>交河故城</h2>
+          <p class="region">东疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>土遗址、古城肌理</dd>
+        <dt>美食</dt><dd>吐鲁番水果、凉皮子</dd>
+        <dt>怎么玩</dt><dd>1-2小时；配合高昌故城。比单纯自然风景更有人文厚度，适合拍丝路遗址的空间感和历史感。</dd>
+        <dt>拍照打卡</dt><dd>夯土街巷、黄昏低角度光</dd>
+        <dt>提醒</dt><dd>遗址区无遮挡，夏季要避开午后。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-16">
+      <div class="spot-head">
+        <span class="num">16</span>
+        <div>
+          <h2>库木塔格沙漠</h2>
+          <p class="region">东疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>城市边缘沙漠、沙丘线条</dd>
+        <dt>美食</dt><dd>鄯善烤肉、手抓饭</dd>
+        <dt>怎么玩</dt><dd>半日；日落或清晨最好。距离城市很近，适合低成本体验沙漠，也适合拍沙丘线条和日落人像。</dd>
+        <dt>拍照打卡</dt><dd>沙丘脊线、落日人像、越野车轨迹</dd>
+        <dt>提醒</dt><dd>相机手机注意防沙；沙地行走消耗体力。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-17">
+      <div class="spot-head">
+        <span class="num">17</span>
+        <div>
+          <h2>哈密魔鬼城</h2>
+          <p class="region">东疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>雅丹、戈壁、星空</dd>
+        <dt>美食</dt><dd>哈密瓜、羊肉焖饼</dd>
+        <dt>怎么玩</dt><dd>2-3小时；适合入疆第一站。从甘肃进入新疆后很有进入西域的仪式感，荒漠气质强。</dd>
+        <dt>拍照打卡</dt><dd>雅丹剪影、戈壁公路、星空</dd>
+        <dt>提醒</dt><dd>路程长、补给少；提前确认油量和天气。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-18">
+      <div class="spot-head">
+        <span class="num">18</span>
+        <div>
+          <h2>博斯腾湖</h2>
+          <p class="region">南疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>大湖、芦苇、湿地</dd>
+        <dt>美食</dt><dd>博湖鱼、库尔勒香梨</dd>
+        <dt>怎么玩</dt><dd>半日；库尔勒周边休整。适合作为南北疆转换时的湖景休整点，和库尔勒市区补给结合。</dd>
+        <dt>拍照打卡</dt><dd>湖面栈道、芦苇湿地、日落</dd>
+        <dt>提醒</dt><dd>夏季蚊虫较多；拍日落更有层次。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-19">
+      <div class="spot-head">
+        <span class="num">19</span>
+        <div>
+          <h2>库车大峡谷</h2>
+          <p class="region">南疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>红岩峡谷、天山南麓</dd>
+        <dt>美食</dt><dd>库车大馕、烤全羊</dd>
+        <dt>怎么玩</dt><dd>2-3小时；独库南段顺路。红色砂岩峡谷非常适合广角拍摄，是独库南端进入库车后的高光点。</dd>
+        <dt>拍照打卡</dt><dd>峡谷窄缝、红岩纹理、仰拍天空</dd>
+        <dt>提醒</dt><dd>雨后注意落石和涉水；穿防滑鞋。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-20">
+      <div class="spot-head">
+        <span class="num">20</span>
+        <div>
+          <h2>克孜尔千佛洞</h2>
+          <p class="region">南疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>龟兹石窟、壁画遗存</dd>
+        <dt>美食</dt><dd>库车小吃、馕坑肉</dd>
+        <dt>怎么玩</dt><dd>2小时；预约讲解更值。偏人文历史，和库车大峡谷形成自然+丝路文化组合。</dd>
+        <dt>拍照打卡</dt><dd>外部崖壁、河谷远景</dd>
+        <dt>提醒</dt><dd>洞窟内通常限制拍摄，遵守文保要求。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-21">
+      <div class="spot-head">
+        <span class="num">21</span>
+        <div>
+          <h2>轮台胡杨林</h2>
+          <p class="region">南疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>塔里木胡杨、沙漠河流</dd>
+        <dt>美食</dt><dd>烤鱼、抓饭、红枣</dd>
+        <dt>怎么玩</dt><dd>秋季最佳；小火车+步道。秋季金黄是核心卖点，适合和库尔勒、库车、沙漠公路串联。</dd>
+        <dt>拍照打卡</dt><dd>金色胡杨倒影、沙漠公路</dd>
+        <dt>提醒</dt><dd>最佳秋色每年略有浮动，出发前查当地叶色情况。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-22">
+      <div class="spot-head">
+        <span class="num">22</span>
+        <div>
+          <h2>温宿大峡谷</h2>
+          <p class="region">南疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>红层峡谷、丹霞地貌</dd>
+        <dt>美食</dt><dd>阿克苏苹果、拌面</dd>
+        <dt>怎么玩</dt><dd>半日；阿克苏周边。南疆地貌摄影点，尺度大、颜色浓，适合自驾和摄影。</dd>
+        <dt>拍照打卡</dt><dd>峡谷车辙、红岩褶皱、无人机俯拍</dd>
+        <dt>提醒</dt><dd>土路和天气影响体验；注意车辆底盘和轮胎。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-23">
+      <div class="spot-head">
+        <span class="num">23</span>
+        <div>
+          <h2>塔克拉玛干沙漠公路</h2>
+          <p class="region">南疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>流动沙丘、沙漠公路</dd>
+        <dt>美食</dt><dd>路餐、抓饭、烤肉</dd>
+        <dt>怎么玩</dt><dd>穿越型体验；别赶夜路。不是传统景区，而是南疆最有震撼力的空间体验之一，适合把库车/轮台与和田方向串起来。</dd>
+        <dt>拍照打卡</dt><dd>公路消失点、沙丘曲线、星空</dd>
+        <dt>提醒</dt><dd>补给间隔长；油量、水、备胎和通信准备要充分。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-24">
+      <div class="spot-head">
+        <span class="num">24</span>
+        <div>
+          <h2>喀什古城</h2>
+          <p class="region">南疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>迷宫街巷、民居、市集</dd>
+        <dt>美食</dt><dd>烤包子、鸽子汤、缸子肉</dd>
+        <dt>怎么玩</dt><dd>1-2日；早晚都值得逛。南疆人文核心，适合把行程节奏放慢，在街巷、巴扎、茶馆里感受城市生活。</dd>
+        <dt>拍照打卡</dt><dd>东门开城、彩虹巷、百年老茶馆</dd>
+        <dt>提醒</dt><dd>尊重当地生活和宗教空间；拍摄人物先沟通。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-25">
+      <div class="spot-head">
+        <span class="num">25</span>
+        <div>
+          <h2>白沙湖</h2>
+          <p class="region">帕米尔</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>白沙山、蓝湖、雪山</dd>
+        <dt>美食</dt><dd>牦牛肉、奶茶、馕</dd>
+        <dt>怎么玩</dt><dd>喀什-塔县路上短停。帕米尔线上最容易出大片的湖景点，蓝白对比强，风平时倒影很好。</dd>
+        <dt>拍照打卡</dt><dd>湖边公路、白沙山倒影</dd>
+        <dt>提醒</dt><dd>海拔升高，动作放慢；风大时注意保暖。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-26">
+      <div class="spot-head">
+        <span class="num">26</span>
+        <div>
+          <h2>喀拉库勒湖</h2>
+          <p class="region">帕米尔</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>慕士塔格峰倒影</dd>
+        <dt>美食</dt><dd>牦牛酸奶、手抓肉</dd>
+        <dt>怎么玩</dt><dd>短停-半日；看天气。天气决定上限，晴天能看到慕士塔格峰，云层多时更适合拍高原氛围。</dd>
+        <dt>拍照打卡</dt><dd>雪峰倒影、湖边牦牛、日照金山</dd>
+        <dt>提醒</dt><dd>高原紫外线强；注意高反。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-27">
+      <div class="spot-head">
+        <span class="num">27</span>
+        <div>
+          <h2>盘龙古道</h2>
+          <p class="region">帕米尔</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>高原盘山公路、弯道</dd>
+        <dt>美食</dt><dd>塔县牦牛肉、奶茶</dd>
+        <dt>怎么玩</dt><dd>塔县周边半日；自驾慢行。以公路视觉冲击出圈，适合自驾，但不适合疲劳驾驶或恶劣天气强行前往。</dd>
+        <dt>拍照打卡</dt><dd>航拍弯道、路牌、山谷俯拍</dd>
+        <dt>提醒</dt><dd>弯急坡陡；谨慎驾驶，避开雨雪和夜间。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-28">
+      <div class="spot-head">
+        <span class="num">28</span>
+        <div>
+          <h2>石头城金草滩</h2>
+          <p class="region">帕米尔</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>古城遗址、湿地、雪山</dd>
+        <dt>美食</dt><dd>塔吉克家访餐、奶茶</dd>
+        <dt>怎么玩</dt><dd>傍晚最佳；塔县住宿点。塔县最经典的人文+高原湿地组合，适合傍晚拍遗址剪影和雪山背景。</dd>
+        <dt>拍照打卡</dt><dd>金草滩日落、石头城剪影</dd>
+        <dt>提醒</dt><dd>昼夜温差大；行走别太快。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-29">
+      <div class="spot-head">
+        <span class="num">29</span>
+        <div>
+          <h2>莎车老城</h2>
+          <p class="region">南疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>老城街巷、王陵、非遗</dd>
+        <dt>美食</dt><dd>烤包子、鸽子汤、巴旦木</dd>
+        <dt>怎么玩</dt><dd>半日-1日；喀什-和田中段。比喀什更生活化，适合南疆深度线，不赶路时很值得停。</dd>
+        <dt>拍照打卡</dt><dd>老城门楼、街巷摊铺、陵园建筑</dd>
+        <dt>提醒</dt><dd>商业街和居民区并存，拍摄注意分寸。</dd>
+      </dl>
+    </section>
+    
+
+    <section class="spot" id="spot-30">
+      <div class="spot-head">
+        <span class="num">30</span>
+        <div>
+          <h2>和田夜市/玉龙河</h2>
+          <p class="region">南疆</p>
+        </div>
+      </div>
+      <dl>
+        <dt>看点</dt><dd>夜市烟火、玉石文化</dd>
+        <dt>美食</dt><dd>烤蛋、烤包子、酸奶粽子</dd>
+        <dt>怎么玩</dt><dd>傍晚夜市；白天逛玉龙河。南疆美食密度很高的城市点，适合把长线自驾中的补给和人文体验结合。</dd>
+        <dt>拍照打卡</dt><dd>夜市烟火、摊位灯光、河滩日落</dd>
+        <dt>提醒</dt><dd>夜市人多看管随身物品；买玉谨慎。</dd>
+      </dl>
+    </section>
+    
+    </section>
+    <footer>
+      <p>提示：开放时间、门票、道路通行、边境管理和天气情况请以景区、交管及当地官方当天公告为准。底图版权：© OpenStreetMap contributors。</p>
+    </footer>
+  </main>
+</body>
+</html>
